@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@drawable/ic_home"
+            android:title="Dashboard" />
+    </group>
+
+    <item android:title="Inventory Management">
+        <menu>
+            <item
+                android:id="@+id/nav_items"
+                android:icon="@drawable/ic_inventory"
+                android:title="Stock Items" />
+            <item
+                android:id="@+id/nav_audit_logs"
+                android:icon="@drawable/ic_reports"
+                android:title="Audit Logs" />
+            <item
+                android:id="@+id/nav_suppliers"
+                android:icon="@drawable/ic_suppliers"
+                android:title="Suppliers" />
+            <item
+                android:id="@+id/nav_sync"
+                android:icon="@drawable/ic_sync"
+                android:title="Cloud Sync" />
+        </menu>
+    </item>
+
+    <item android:title="Administration">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_users"
+                    android:icon="@drawable/ic_user"
+                    android:title="User Access" />
+            </group>
+
+            <group android:checkableBehavior="none">
+                <item
+                    android:id="@+id/nav_logout"
+                    android:icon="@drawable/ic_logout"
+                    android:title="Logout"
+                    app:iconTint="#F44336" />
+            </group>
+        </menu>
+    </item>
+
+</menu>

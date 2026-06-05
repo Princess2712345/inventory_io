@@ -1,0 +1,66 @@
+-- MyInventory — realistic warehouse schema (MySQL / MariaDB)
+-- Import in phpMyAdmin or: mysql -u root -p < schema.sql
+
+CREATE DATABASE IF NOT EXISTS myinventory_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE myinventory_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(100) NOT NULL,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('Admin', 'Manager', 'Staff') NOT NULL DEFAULT 'Staff',
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  profile_photo VARCHAR(255) DEFAULT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS suppliers (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  supplier_name VARCHAR(120) NOT NULL,
+  contact_name VARCHAR(80) DEFAULT NULL,
+  supplier_contact VARCHAR(100) NOT NULL,
+  phone VARCHAR(30) DEFAULT NULL,
+  email VARCHAR(100) DEFAULT NULL,
+  address VARCHAR(255) DEFAULT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS inventory_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  sku VARCHAR(32) NOT NULL UNIQUE,
+  item_name VARCHAR(120) NOT NULL,
+  category VARCHAR(60) NOT NULL,
+  quantity INT NOT NULL DEFAULT 0,
+  unit VARCHAR(20) NOT NULL DEFAULT 'pcs',
+  reorder_level INT NOT NULL DEFAULT 10,
+  unit_cost DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  supplier_id INT UNSIGNED DEFAULT NULL,
+  storage_location VARCHAR(80) NOT NULL DEFAULT 'Main Warehouse',
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_item_supplier FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS stock_movements (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  item_id INT UNSIGNED NOT NULL,
+  item_name VARCHAR(120) NOT NULL,
+  movement_type ENUM('IN', 'OUT', 'ADJUST') NOT NULL,
+  quantity INT NOT NULL,
+  performed_by VARCHAR(100) NOT NULL,
+  notes VARCHAR(255) DEFAULT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_movement_item FOREIGN KEY (item_id) REFERENCES inventory_items(id) ON DELETE CASCADE,
+  INDEX idx_movement_date (created_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS sync_log (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  sync_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  status VARCHAR(20) NOT NULL DEFAULT 'OK',
+  message VARCHAR(255) NOT NULL
+) ENGINE=InnoDB;

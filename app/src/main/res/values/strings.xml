@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">StockFlow Inventory</string>
+    <string name="cd_menu">Open menu</string>
+    <string name="cd_back">Go back</string>
+
+    <string-array name="units_array">
+        <item>pcs</item>
+        <item>box</item>
+        <item>ream</item>
+        <item>bottle</item>
+        <item>kg</item>
+    </string-array>
+
+    <string-array name="roles_array">
+        <item>Staff</item>
+        <item>Admin</item>
+    </string-array>
+</resources>

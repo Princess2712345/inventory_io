@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Warm palette -->
+    <color name="primary">#FF6F00</color>
+    <color name="primary_dark">#E65100</color>
+    <color name="primary_light">#FFF3E0</color>
+    <color name="accent">#FF7043</color>
+
+    <color name="warm_peach">#FFE0B2</color>
+    <color name="warm_coral">#FFAB91</color>
+    <color name="warm_deep">#FF5722</color>
+    <color name="warm_cream">#FFF8E1</color>
+
+    <color name="background">#FFF8E1</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#FFF3E0</color>
+    <color name="divider">#FFCCBC</color>
+
+    <color name="text_primary">#3E2723</color>
+    <color name="text_secondary">#795548</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_hint">#A1887F</color>
+
+    <color name="stock_ok">#2E7D32</color>
+    <color name="stock_low">#EF6C00</color>
+    <color name="stock_out">#C62828</color>
+    <color name="stock_in_badge">#1B5E20</color>
+    <color name="stock_out_badge">#B71C1C</color>
+</resources>
